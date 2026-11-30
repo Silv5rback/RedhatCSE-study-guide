@@ -11,7 +11,7 @@ export default function LabShell() {
     if (typeof window === 'undefined') return;
 
     // Prompt user for the WebSocket URL
-    const defaultUrl = `ws://${window.location.hostname}:7681`;
+    const defaultUrl = 'ws://18.216.40.234:7681';
     const userUrl = prompt('Enter ttyd WebSocket URL (e.g., ws://your-ip:7681):', defaultUrl);
     if (!userUrl) return;
     setWsUrl(userUrl);
@@ -74,7 +74,7 @@ export default function LabShell() {
       <div className="container margin-vert--xl">
         <h1>Live Shell Lab</h1>
         <p>
-          This page connects to a <strong>ttyd</strong> backend running on WSL2/Linux.
+          This page connects to a <strong>ttyd</strong> backend running on your EC2 instance.
           Make sure ttyd is running (see <a href="/phase0-lab-setup/04-ttyd-backend">Phase 0, Module 4</a>).
         </p>
 
@@ -90,9 +90,9 @@ export default function LabShell() {
           <div style={{ marginTop: '1rem', padding: '1rem', backgroundColor: '#fff3cd', border: '1px solid #ffc107', borderRadius: '4px' }}>
             <p>Not connected. Make sure:</p>
             <ul>
-              <li>ttyd is running on your WSL2 VM: <code>ttyd -p 7681 bash</code></li>
+              <li>ttyd is running on your EC2 instance: <code>ttyd -p 7681 bash</code></li>
               <li>You entered the correct WebSocket URL</li>
-              <li>Your firewall allows connections to port 7681</li>
+              <li>Your EC2 security group allows inbound TCP on port 7681</li>
             </ul>
           </div>
         )}

@@ -11,7 +11,7 @@ slug: /phase0-lab-setup/04-ttyd-backend
 
 The live shell labs in this guide use **ttyd** — a tool that shares a terminal over the web via WebSocket. It runs on your WSL2 Linux VM and serves a real bash shell that your browser connects to via xterm.js.
 
-**Why WSL2?** Native Windows has limited PTY (pseudo-terminal) support. ttyd needs a real PTY to allocate a bash shell. WSL2 provides a full Linux kernel with proper PTY support.
+**Why EC2 or WSL2?** Native Windows has limited PTY (pseudo-terminal) support. ttyd needs a real PTY to allocate a bash shell. Both WSL2 and Amazon EC2 provide a full Linux kernel with proper PTY support. EC2 is recommended for the live site since it's publicly accessible without needing your Windows machine to be on.
 
 **Architecture:**
 
@@ -21,14 +21,14 @@ Browser (xterm.js) ← WebSocket → ttyd (WSL2/EC2) → bash (PTY)
   <img src="/RedhatCSE-study-guide/static/svg/lab-architecture.svg" alt="Lab architecture" style={{ maxWidth: '100%', height: 'auto', border: '1px solid var(--ifm-color-border)', borderRadius: 'var(--ifm-global-radius)' }} />
 </div>
 
-> 💡 **Backend choice:** The diagram shows WSL2, but an Amazon EC2 instance works equally well — and is publicly accessible without needing your Windows machine to be on.
+> 💡 **Backend choice:** The diagram shows WSL2, but an Amazon EC2 instance works equally well — and is publicly accessible without needing your Windows machine to be on. The live site is configured to connect to `ws://18.216.40.234:7681` by default.
 
 ## Try It
 
-Install ttyd on WSL2:
+Install ttyd on your Linux VM:
 
 ```bash
-# On WSL2 (AlmaLinux/Rocky/CentOS)
+# On Amazon Linux / RHEL / AlmaLinux / Rocky
 sudo dnf install -y ttyd
 
 # Or download the Go binary
@@ -37,24 +37,27 @@ chmod +x ttyd.x86_64
 sudo mv ttyd.x86_64 /usr/local/bin/ttyd
 ```
 
+# On Ubuntu/Debian
+# sudo apt-get install -y ttyd
+
 Start ttyd:
 
 ```bash
-# Option 1: Run directly
+# Run directly
 ttyd -p 7681 bash
 
-# Option 2: Run as systemd service (persists across reboots)
+# Run as systemd service (persists across reboots)
 sudo systemctl enable --now ttyd
 sudo systemctl status ttyd
 ```
 
-Then find your WSL2 IP address:
+Then find your EC2 instance IP address:
 
 ```bash
 hostname -I
 ```
 
-Visit `http://<wsl2-ip>:7681` from your Windows browser (e.g., `http://172.26.57.86:7681`).
+Visit `http://<ec2-ip>:7681` from your browser (e.g., `http://18.216.40.234:7681`).
 
 ## Guided Lab
 
@@ -68,21 +71,20 @@ Visit `http://<wsl2-ip>:7681` from your Windows browser (e.g., `http://172.26.57
    ttyd -p 7681 bash
    ```
 
-3. **Find your Windows IP address**
-   ```powershell
-   ipconfig
-   # Look for IPv4 Address under your Wi-Fi or Ethernet adapter
+3. **Find your EC2 instance IP address**
+   ```bash
+   hostname -I
    ```
 
 4. **Connect from browser**
-   Open `http://<windows-ip>:7681` — you should see a bash shell
+   Open `http://<ec2-ip>:7681` — you should see a bash shell
 
 5. **A dedicated lab shell page is available** at [/lab-shell](/lab-shell)
 
 6. **Make ttyd persistent** (create a systemd service or use tmux/screen)
 
 :::tip Exam Tip
-ttyd gives anyone on your network shell access. Only run it on trusted networks, or bind to localhost (`ttyd -p 7681 -c user:pass bash`) for basic auth.
+ttyd gives anyone on your network shell access. Only run it on trusted networks, or bind to localhost (`ttyd -p 7681 -c user:pass bash`) for basic auth. On EC2, make sure your security group allows inbound TCP on port 7681 from your IP address.
 :::
 
 ## Challenge Trial
@@ -91,7 +93,7 @@ Set up ttyd without looking at the steps. Verify:
 
 - [ ] ttyd is installed on WSL2 (`ttyd --version` works)
 - [ ] ttyd is running on port 7681
-- [ ] You can connect via browser at `http://<windows-ip>:7681`
+- [ ] You can connect via browser at `http://<ec2-ip>:7681`
 - [ ] You can type commands in the terminal (e.g., `whoami`, `pwd`)
 
 ## Quiz
