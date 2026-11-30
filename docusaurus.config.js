@@ -5,7 +5,7 @@
 const config = {
   title: 'RedhatCSE — Red Hat Certified Systems Engineer Study Guide',
   tagline: 'Interactive RHCSA → RHCE study guide with live shell labs, quizzes, and React widgets',
-  favicon: 'img/favicon.ico',
+  favicon: 'svg/redhatcse-favicon.svg',
 
   // Set the production url of your site here
   url: 'https://silv5rback.github.io/',
@@ -62,8 +62,8 @@ const config = {
       navbar: {
         title: 'RedhatCSE',
         logo: {
-          alt: 'RedhatCSE Logo',
-          src: 'img/logo.svg',
+          alt: 'RedhatCSE',
+          src: 'svg/redhatcse-logo.svg',
         },
         items: [
           {

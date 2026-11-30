@@ -6,7 +6,7 @@
 export default {
   "title": "RedhatCSE — Red Hat Certified Systems Engineer Study Guide",
   "tagline": "Interactive RHCSA → RHCE study guide with live shell labs, quizzes, and React widgets",
-  "favicon": "img/favicon.ico",
+  "favicon": "svg/redhatcse-favicon.svg",
   "url": "https://silv5rback.github.io",
   "baseUrl": "/RedhatCSE-study-guide/",
   "organizationName": "Silv5rback",
@@ -47,8 +47,8 @@ export default {
     "navbar": {
       "title": "RedhatCSE",
       "logo": {
-        "alt": "RedhatCSE Logo",
-        "src": "img/logo.svg"
+        "alt": "RedhatCSE",
+        "src": "svg/redhatcse-logo.svg"
       },
       "items": [
         {
@@ -237,9 +237,6 @@ export default {
         }
       ]
     },
-    "liveCodeBlock": {
-      "playgroundPosition": "bottom"
-    },
     "colorMode": {
       "defaultMode": "light",
       "disableSwitch": false,
@@ -261,6 +258,9 @@ export default {
     "tableOfContents": {
       "minHeadingLevel": 2,
       "maxHeadingLevel": 3
+    },
+    "liveCodeBlock": {
+      "playgroundPosition": "bottom"
     }
   },
   "baseUrlIssueBanner": true,
