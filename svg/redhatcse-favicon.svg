@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- RedhatCSE Favicon -->
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
+  <rect x="1" y="1" width="62" height="62" rx="8" ry="8" fill="#1a1a1a"/>
+  <path d="M8 24 L40 24 L40 56 L8 56 Z" fill="#dc2626"/>
+  <rect x="24" y="8" width="8" height="48" fill="#ffffff"/>
+  <text x="32" y="30" font-family="Georgia, serif" font-size="14" fill="#1a1a1a" text-anchor="middle" font-weight="bold">R</text>
+  <text x="32" y="50" font-family="Georgia, serif" font-size="14" fill="#1a1a1a" text-anchor="middle" font-weight="bold">C</text>
+  <text x="32" y="60" font-family="Georgia, serif" font-size="12" fill="#1a1a1a" text-anchor="middle" font-weight="bold">SE</text>
+</svg>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- RedhatCSE Logo Mark -->
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" fill="none">
+  <rect x="4" y="4" width="120" height="120" rx="8" ry="8" fill="#1a1a1a"/>
+  <path d="M16 32 L48 32 L48 96 L16 96 Z" fill="#dc2626"/>
+  <rect x="64" y="24" width="8" height="80" fill="#ffffff"/>
+  <text x="64" y="50" font-family="Georgia, serif" font-size="24" fill="#1a1a1a" text-anchor="middle" font-weight="bold">R</text>
+  <text x="64" y="78" font-family="Georgia, serif" font-size="24" fill="#1a1a1a" text-anchor="middle" font-weight="bold">C</text>
+  <text x="64" y="106" font-family="Georgia, serif" font-size="24" fill="#1a1a1a" text-anchor="middle" font-weight="bold">SE</text>
+</svg>
